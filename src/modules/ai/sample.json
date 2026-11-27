@@ -1,0 +1,1052 @@
+{
+ "meta": {
+  "title": "AI Deployment Atlas",
+  "org": "Sample organisation",
+  "preparedBy": "AI Governance Office",
+  "revision": 1,
+  "updated": "2026-11-10",
+  "appetite": 35,
+  "jurisdictions": [
+   "US",
+   "US-TX",
+   "EU"
+  ],
+  "sector": {
+   "healthcareProvider": false,
+   "publicSector": false
+  },
+  "reviewCadenceMonths": {
+   "U": 12,
+   "H": 6,
+   "L": 12,
+   "M": 12,
+   "X": 1
+  },
+  "ownerHighRiskLimit": 1,
+  "unitExecutives": {
+   "Customer Operations": "VP Customer Operations",
+   "Finance": "CFO",
+   "People": "CPO",
+   "Engineering": "CTO",
+   "Sales & Marketing": "CRO",
+   "Legal & Compliance": "",
+   "Enterprise-wide": "CIO"
+  },
+  "oversightPolicy": {
+   "U": [],
+   "H": [
+    "Human in the loop"
+   ],
+   "L": [
+    "Human in the loop",
+    "Human on the loop",
+    "Human in command"
+   ],
+   "M": [
+    "Human in the loop",
+    "Human on the loop",
+    "Human in command",
+    "None"
+   ],
+   "X": null
+  }
+ },
+ "businessUnits": [
+  "Customer Operations",
+  "Finance",
+  "People",
+  "Engineering",
+  "Sales & Marketing",
+  "Legal & Compliance",
+  "Enterprise-wide"
+ ],
+ "sources": [
+  {
+   "id": "DS-01",
+   "name": "CRM",
+   "system": "Salesforce Sales Cloud",
+   "classification": "Confidential",
+   "categories": [
+    "PII"
+   ],
+   "owner": "Sales Operations",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-02",
+   "name": "Support tickets",
+   "system": "Zendesk",
+   "classification": "Confidential",
+   "categories": [
+    "PII"
+   ],
+   "owner": "Customer Operations",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-03",
+   "name": "Call audio",
+   "system": "Softphones and handsets",
+   "classification": "Regulated",
+   "categories": [
+    "PII",
+    "Biometric"
+   ],
+   "owner": "Customer Operations",
+   "residency": "US",
+   "type": "Device"
+  },
+  {
+   "id": "DS-04",
+   "name": "HR information system",
+   "system": "Workday HCM",
+   "classification": "Regulated",
+   "categories": [
+    "PII",
+    "Special"
+   ],
+   "owner": "People",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-05",
+   "name": "Data warehouse",
+   "system": "Snowflake",
+   "classification": "Regulated",
+   "categories": [
+    "PII",
+    "PCI"
+   ],
+   "owner": "Data Platform",
+   "residency": "US",
+   "type": "Datastore"
+  },
+  {
+   "id": "DS-06",
+   "name": "Source code",
+   "system": "GitHub Enterprise",
+   "classification": "Confidential",
+   "categories": [],
+   "owner": "Engineering",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-07",
+   "name": "Document estate",
+   "system": "SharePoint / OneDrive",
+   "classification": "Internal",
+   "categories": [],
+   "owner": "IT",
+   "residency": "US",
+   "type": "Datastore"
+  },
+  {
+   "id": "DS-08",
+   "name": "Payment ledger",
+   "system": "Card processing platform",
+   "classification": "Regulated",
+   "categories": [
+    "PCI"
+   ],
+   "owner": "Finance",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-09",
+   "name": "Contract repository",
+   "system": "CLM",
+   "classification": "Confidential",
+   "categories": [],
+   "owner": "Legal & Compliance",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-10",
+   "name": "Public web content",
+   "system": "Website CMS",
+   "classification": "Public",
+   "categories": [],
+   "owner": "Marketing",
+   "residency": "Global",
+   "type": "Application"
+  },
+  {
+   "id": "DS-11",
+   "name": "Member health notes",
+   "system": "Clinical messaging system",
+   "classification": "Regulated",
+   "categories": [
+    "PHI",
+    "PII"
+   ],
+   "owner": "Customer Operations",
+   "residency": "US",
+   "type": "Application"
+  },
+  {
+   "id": "DS-12",
+   "name": "EU customer accounts",
+   "system": "Salesforce (EU instance)",
+   "type": "Application",
+   "classification": "Confidential",
+   "categories": [
+    "PII"
+   ],
+   "owner": "Sales Operations",
+   "residency": "EU"
+  },
+  {
+   "id": "DS-13",
+   "name": "User prompts and uploads",
+   "system": "Typed or pasted by staff",
+   "type": "User input",
+   "classification": "Confidential",
+   "categories": [
+    "PII"
+   ],
+   "owner": "Each user",
+   "residency": "US",
+   "notes": "Worst-case classification: staff can paste anything."
+  },
+  {
+   "id": "DS-14",
+   "name": "Help centre vector index",
+   "system": "Azure AI Search",
+   "type": "Datastore",
+   "classification": "Public",
+   "categories": [],
+   "owner": "Customer Operations",
+   "residency": "US",
+   "derivedFrom": [
+    "DS-10"
+   ]
+  },
+  {
+   "id": "DS-15",
+   "name": "Firmographic enrichment",
+   "system": "Third-party data broker",
+   "type": "External feed",
+   "classification": "Confidential",
+   "categories": [
+    "PII"
+   ],
+   "owner": "Sales Operations",
+   "residency": "US"
+  }
+ ],
+ "models": [
+  {
+   "id": "MD-01",
+   "name": "Azure OpenAI Service",
+   "provider": "Microsoft",
+   "kind": "Foundation LLM",
+   "hosting": "Cloud managed",
+   "external": true,
+   "region": "US",
+   "dpa": true,
+   "trainsOnData": "No",
+   "retention": "Abuse monitoring opt-out approved",
+   "contractRef": "MSA-2025-014",
+   "jurisdiction": "US",
+   "baa": true
+  },
+  {
+   "id": "MD-02",
+   "name": "Claude on Amazon Bedrock",
+   "provider": "Anthropic via AWS",
+   "kind": "Foundation LLM",
+   "hosting": "Cloud managed",
+   "external": true,
+   "region": "US",
+   "dpa": true,
+   "trainsOnData": "No",
+   "retention": "Per contracted terms",
+   "contractRef": "AWS-EA-2024-002",
+   "jurisdiction": "US",
+   "baa": false
+  },
+  {
+   "id": "MD-03",
+   "name": "Microsoft 365 Copilot",
+   "provider": "Microsoft",
+   "kind": "Embedded assistant",
+   "hosting": "SaaS embedded",
+   "external": true,
+   "region": "US tenant",
+   "dpa": true,
+   "trainsOnData": "No",
+   "retention": "Tenant retention policy",
+   "contractRef": "MSA-2025-014",
+   "jurisdiction": "US",
+   "baa": true
+  },
+  {
+   "id": "MD-04",
+   "name": "GitHub Copilot Business",
+   "provider": "GitHub",
+   "kind": "Code model",
+   "hosting": "SaaS embedded",
+   "external": true,
+   "region": "US",
+   "dpa": true,
+   "trainsOnData": "No",
+   "retention": "Per contracted terms",
+   "contractRef": "GH-2025-007",
+   "jurisdiction": "US",
+   "baa": null
+  },
+  {
+   "id": "MD-05",
+   "name": "Llama (open weights)",
+   "provider": "Meta, self-hosted",
+   "kind": "Foundation LLM",
+   "hosting": "Self-hosted",
+   "external": false,
+   "region": "On-prem DC1",
+   "dpa": null,
+   "trainsOnData": "No",
+   "retention": "Local logs, 90 days",
+   "contractRef": "Licence on file",
+   "jurisdiction": "On-prem",
+   "baa": null
+  },
+  {
+   "id": "MD-06",
+   "name": "Whisper (open weights)",
+   "provider": "OpenAI, self-hosted",
+   "kind": "Speech to text",
+   "hosting": "Self-hosted",
+   "external": false,
+   "region": "On-prem DC1",
+   "dpa": null,
+   "trainsOnData": "No",
+   "retention": "Transcripts follow call retention",
+   "contractRef": "Licence on file",
+   "jurisdiction": "On-prem",
+   "baa": null
+  },
+  {
+   "id": "MD-07",
+   "name": "Fraud scoring model",
+   "provider": "In-house",
+   "kind": "Gradient-boosted classifier",
+   "hosting": "In-house",
+   "external": false,
+   "region": "US (VPC)",
+   "dpa": null,
+   "trainsOnData": "No",
+   "retention": "Feature store, 13 months",
+   "contractRef": "n/a",
+   "jurisdiction": "On-prem",
+   "baa": null
+  },
+  {
+   "id": "MD-08",
+   "name": "Workday Recruiting AI",
+   "provider": "Workday",
+   "kind": "Embedded vendor AI",
+   "hosting": "SaaS embedded",
+   "external": true,
+   "region": "US",
+   "dpa": true,
+   "trainsOnData": "Unknown",
+   "retention": "Unknown",
+   "contractRef": "WD-2023-011",
+   "jurisdiction": "US",
+   "baa": false
+  },
+  {
+   "id": "MD-09",
+   "name": "Einstein lead scoring",
+   "provider": "Salesforce",
+   "kind": "Embedded vendor AI",
+   "hosting": "SaaS embedded",
+   "external": true,
+   "region": "US",
+   "dpa": true,
+   "trainsOnData": "No",
+   "retention": "Per contracted terms",
+   "contractRef": "SF-2024-031",
+   "jurisdiction": "US",
+   "baa": false
+  },
+  {
+   "id": "MD-10",
+   "name": "Consumer chatbots",
+   "provider": "Various, personal accounts",
+   "kind": "Foundation LLM",
+   "hosting": "Consumer SaaS",
+   "external": true,
+   "region": "Unknown",
+   "dpa": false,
+   "trainsOnData": "Yes",
+   "retention": "Unknown",
+   "contractRef": "None",
+   "jurisdiction": "Unknown",
+   "baa": false
+  }
+ ],
+ "deployments": [
+  {
+   "id": "DEP-001",
+   "name": "Agent assist reply drafting",
+   "bu": "Customer Operations",
+   "owner": "R. Okafor",
+   "purpose": "Drafts replies to support tickets from ticket history and CRM context. Agents edit and send.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "Generative output reviewed by staff before release; transparency duties apply to customer-facing text.",
+   "oversight": "Human in the loop",
+   "users": 140,
+   "audience": "Internal",
+   "sources": [
+    "DS-02",
+    "DS-01"
+   ],
+   "models": [
+    "MD-02"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": false,
+    "disclosure": true,
+    "ir": true
+   },
+   "lastReview": "2026-06-02",
+   "nextReview": "2026-12-02",
+   "incidents": [],
+   "notes": "Evaluation harness scheduled for Q1.",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "R. Okafor",
+    "date": "2026-09-15"
+   },
+   "evidence": {
+    "vendor": {
+     "ref": "TPRM/AWS-Bedrock-2026",
+     "date": "2026-03-10",
+     "reviewer": "Security"
+    },
+    "dpia": {
+     "ref": "GRC/DPIA-001 Agent assist.pdf",
+     "date": "2025-11-20",
+     "reviewer": "DPO"
+    }
+   }
+  },
+  {
+   "id": "DEP-002",
+   "name": "Call summarisation and QA scoring",
+   "bu": "Customer Operations",
+   "owner": "R. Okafor",
+   "purpose": "Transcribes calls, summarises them into the member record and scores agent quality against a rubric.",
+   "status": "pilot",
+   "tier": "H",
+   "tierRationale": "Agent QA scoring monitors and evaluates worker performance (Annex III, employment).",
+   "oversight": "Human on the loop",
+   "users": 22,
+   "audience": "Internal",
+   "sources": [
+    "DS-03",
+    "DS-11",
+    "DS-01"
+   ],
+   "models": [
+    "MD-06",
+    "MD-02"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": false,
+    "vendor": true,
+    "card": false,
+    "logging": true,
+    "eval": false,
+    "disclosure": true,
+    "ir": false
+   },
+   "lastReview": "2026-04-18",
+   "nextReview": "2026-10-18",
+   "incidents": [],
+   "notes": "PHI in scope. Pilot gate requires DPIA and a signed BAA for the Bedrock account before expansion.",
+   "role": "Provider and deployer",
+   "gapSince": {
+    "dpia": "2026-04-18",
+    "card": "2026-04-18",
+    "eval": "2026-04-18",
+    "ir": "2026-06-01"
+   },
+   "attestation": {
+    "by": "R. Okafor",
+    "date": "2026-08-20"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-003",
+   "name": "Website support chatbot",
+   "bu": "Customer Operations",
+   "owner": "M. Lindqvist",
+   "purpose": "Answers public questions from published help content and opens tickets on hand-off.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "Users interact directly with an AI system; Article 50 disclosure required.",
+   "oversight": "Human on the loop",
+   "users": 9000,
+   "audience": "External",
+   "sources": [
+    "DS-14",
+    "DS-02"
+   ],
+   "models": [
+    "MD-01"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": false,
+    "disclosure": true,
+    "ir": true
+   },
+   "lastReview": "2026-08-20",
+   "nextReview": "2027-02-20",
+   "incidents": [
+    {
+     "date": "2026-08-14",
+     "severity": "Low",
+     "summary": "Stated an outdated refund window. Source page corrected; retrieval index rebuilt."
+    }
+   ],
+   "notes": "",
+   "role": "Provider and deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "M. Lindqvist",
+    "date": "2026-10-01"
+   },
+   "evidence": {
+    "disclosure": {
+     "ref": "Website chatbot banner, release 4.2",
+     "date": "2025-02-01"
+    }
+   }
+  },
+  {
+   "id": "DEP-015",
+   "name": "Caller emotion detection",
+   "bu": "Customer Operations",
+   "owner": "M. Lindqvist",
+   "purpose": "Proposed: infer caller and agent emotional state from call audio to route escalations.",
+   "status": "blocked",
+   "tier": "U",
+   "tierRationale": "Emotion recognition in the workplace is a prohibited practice (Art. 5(1)(f)) as applied to agents.",
+   "oversight": "None",
+   "users": 0,
+   "audience": "Internal",
+   "sources": [
+    "DS-03"
+   ],
+   "models": [
+    "MD-06"
+   ],
+   "controls": {},
+   "lastReview": "2026-09-09",
+   "nextReview": "2027-09-09",
+   "incidents": [],
+   "notes": "Rejected at intake review. Caller-only sentiment variant may be resubmitted with legal opinion.",
+   "role": "Deployer",
+   "gapSince": {},
+   "evidence": {}
+  },
+  {
+   "id": "DEP-004",
+   "name": "Transaction fraud scoring",
+   "bu": "Finance",
+   "owner": "J. Patel",
+   "purpose": "Scores card transactions for fraud likelihood; high scores queue for analyst review.",
+   "status": "production",
+   "tier": "M",
+   "tierRationale": "Fraud detection is carved out of the Annex III creditworthiness category. Internally rated business critical.",
+   "oversight": "Human on the loop",
+   "users": 8,
+   "audience": "Internal",
+   "sources": [
+    "DS-08",
+    "DS-05"
+   ],
+   "models": [
+    "MD-07"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": false,
+    "card": true,
+    "logging": true,
+    "eval": true,
+    "disclosure": false,
+    "ir": true
+   },
+   "lastReview": "2026-07-01",
+   "nextReview": "2027-01-01",
+   "incidents": [],
+   "notes": "In PCI DSS scope. Drift monitored monthly.",
+   "role": "Provider and deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "J. Patel",
+    "date": "2026-07-02"
+   },
+   "evidence": {
+    "dpia": {
+     "ref": "GRC/DPIA-004 Fraud scoring.pdf",
+     "date": "2024-09-01",
+     "reviewer": "DPO"
+    },
+    "eval": {
+     "ref": "MRM/Fraud-model-validation-2026Q2",
+     "date": "2026-05-15",
+     "reviewer": "Model risk"
+    }
+   }
+  },
+  {
+   "id": "DEP-005",
+   "name": "Invoice extraction and coding",
+   "bu": "Finance",
+   "owner": "J. Patel",
+   "purpose": "Extracts line items from supplier invoices and proposes GL coding for AP approval.",
+   "status": "production",
+   "tier": "M",
+   "tierRationale": "Back-office automation with no effect on natural persons.",
+   "oversight": "Human in the loop",
+   "users": 6,
+   "audience": "Internal",
+   "sources": [
+    "DS-07",
+    "DS-05"
+   ],
+   "models": [
+    "MD-01"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": false,
+    "logging": true,
+    "eval": true,
+    "disclosure": false,
+    "ir": false
+   },
+   "lastReview": "2026-05-12",
+   "nextReview": "2026-11-12",
+   "incidents": [],
+   "notes": "",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "J. Patel",
+    "date": "2026-06-01"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-006",
+   "name": "Résumé screening assist",
+   "bu": "People",
+   "owner": "S. Moreno",
+   "purpose": "Ranks applicants against requisition criteria inside the recruiting workflow.",
+   "status": "pilot",
+   "tier": "H",
+   "tierRationale": "Recruitment and selection of natural persons (Annex III, employment).",
+   "oversight": "Human in the loop",
+   "users": 12,
+   "audience": "Internal",
+   "sources": [
+    "DS-04"
+   ],
+   "models": [
+    "MD-08"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": false,
+    "logging": false,
+    "eval": false,
+    "disclosure": true,
+    "ir": false
+   },
+   "lastReview": "2026-03-30",
+   "nextReview": "2026-09-30",
+   "incidents": [],
+   "notes": "Vendor has not confirmed training use of customer data. Bias audit (NYC LL 144 style) outstanding.",
+   "role": "Deployer",
+   "gapSince": {
+    "card": "2026-03-30",
+    "logging": "2026-03-30",
+    "eval": "2026-03-30",
+    "ir": "2026-05-15"
+   },
+   "attestation": {
+    "by": "S. Moreno",
+    "date": "2026-04-02"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-007",
+   "name": "HR policy assistant",
+   "bu": "People",
+   "owner": "S. Moreno",
+   "purpose": "Answers employee questions on leave, benefits and policy from the HR SharePoint site.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "Employee-facing generative assistant; disclosure required.",
+   "oversight": "Human in command",
+   "users": 420,
+   "audience": "Internal",
+   "sources": [
+    "DS-07"
+   ],
+   "models": [
+    "MD-03"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": false,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": false,
+    "disclosure": true,
+    "ir": true
+   },
+   "lastReview": "2026-08-01",
+   "nextReview": "2027-02-01",
+   "incidents": [],
+   "notes": "",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "S. Moreno",
+    "date": "2026-09-30"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-008",
+   "name": "Code completion",
+   "bu": "Engineering",
+   "owner": "A. Novak",
+   "purpose": "In-IDE code suggestions for the engineering team.",
+   "status": "production",
+   "tier": "M",
+   "tierRationale": "Developer productivity tool; output reviewed through pull request process.",
+   "oversight": "Human in the loop",
+   "users": 60,
+   "audience": "Internal",
+   "sources": [
+    "DS-06"
+   ],
+   "models": [
+    "MD-04"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": false,
+    "vendor": true,
+    "card": true,
+    "logging": false,
+    "eval": false,
+    "disclosure": false,
+    "ir": true
+   },
+   "lastReview": "2026-06-15",
+   "nextReview": "2027-06-15",
+   "incidents": [],
+   "notes": "Public code filter enabled.",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "A. Novak",
+    "date": "2026-10-05"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-009",
+   "name": "Postmortem summariser",
+   "bu": "Engineering",
+   "owner": "A. Novak",
+   "purpose": "Drafts incident timelines and retrospectives from runbooks, tickets and repository history.",
+   "status": "pilot",
+   "tier": "M",
+   "tierRationale": "Internal documentation aid.",
+   "oversight": "Human in the loop",
+   "users": 15,
+   "audience": "Internal",
+   "sources": [
+    "DS-06",
+    "DS-07"
+   ],
+   "models": [
+    "MD-05"
+   ],
+   "controls": {
+    "aia": false,
+    "dpia": false,
+    "vendor": false,
+    "card": false,
+    "logging": true,
+    "eval": false,
+    "disclosure": false,
+    "ir": false
+   },
+   "lastReview": "2026-10-01",
+   "nextReview": "2027-04-01",
+   "incidents": [],
+   "notes": "Self-hosted; no data leaves DC1.",
+   "role": "Provider and deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "A. Novak",
+    "date": "2026-10-12"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-010",
+   "name": "Sales email personalisation",
+   "bu": "Sales & Marketing",
+   "owner": "D. Chen",
+   "purpose": "Generates first-draft outbound emails from CRM account context and public content.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "Generated text sent to third parties.",
+   "oversight": "Human in the loop",
+   "users": 35,
+   "audience": "External",
+   "sources": [
+    "DS-01",
+    "DS-12",
+    "DS-10"
+   ],
+   "models": [
+    "MD-02"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": false,
+    "disclosure": false,
+    "ir": true
+   },
+   "lastReview": "2026-07-22",
+   "nextReview": "2027-01-22",
+   "incidents": [],
+   "notes": "",
+   "role": "Deployer",
+   "gapSince": {
+    "disclosure": "2026-07-22"
+   },
+   "attestation": {
+    "by": "D. Chen",
+    "date": "2026-08-11"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-011",
+   "name": "Lead scoring",
+   "bu": "Sales & Marketing",
+   "owner": "D. Chen",
+   "purpose": "Prioritises inbound leads by conversion likelihood.",
+   "status": "production",
+   "tier": "M",
+   "tierRationale": "B2B prioritisation; no legal or similarly significant effect on individuals.",
+   "oversight": "Human on the loop",
+   "users": 35,
+   "audience": "Internal",
+   "sources": [
+    "DS-01",
+    "DS-05",
+    "DS-15"
+   ],
+   "models": [
+    "MD-09"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": false,
+    "logging": false,
+    "eval": false,
+    "disclosure": false,
+    "ir": false
+   },
+   "lastReview": "2026-02-10",
+   "nextReview": "2026-08-10",
+   "incidents": [],
+   "notes": "",
+   "role": "Deployer",
+   "gapSince": {},
+   "evidence": {}
+  },
+  {
+   "id": "DEP-014",
+   "name": "Unsanctioned chatbot use",
+   "bu": "Sales & Marketing",
+   "owner": "Unassigned",
+   "purpose": "Staff using personal consumer AI accounts for drafting. Detected via CASB telemetry.",
+   "status": "shadow",
+   "tier": "X",
+   "tierRationale": "Not assessed. Use pattern and data exposure unknown.",
+   "oversight": "None",
+   "users": 11,
+   "audience": "Internal",
+   "sources": [
+    "DS-13",
+    "DS-01",
+    "DS-07"
+   ],
+   "models": [
+    "MD-10"
+   ],
+   "controls": {},
+   "lastReview": "",
+   "nextReview": "2026-11-20",
+   "incidents": [
+    {
+     "date": "2026-10-02",
+     "severity": "Medium",
+     "summary": "CASB flagged upload of a CRM export to a consumer chatbot. Account owner contacted; AUP reminder issued."
+    }
+   ],
+   "notes": "Route users to the sanctioned assistant (DEP-013) and block consumer endpoints at the proxy.",
+   "role": "Deployer",
+   "gapSince": {
+    "aia": "2026-10-02",
+    "dpia": "2026-10-02"
+   },
+   "evidence": {}
+  },
+  {
+   "id": "DEP-012",
+   "name": "Contract clause review",
+   "bu": "Legal & Compliance",
+   "owner": "K. Abara",
+   "purpose": "Flags non-standard clauses against the playbook and drafts fallback language.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "Generative output reviewed by counsel before use.",
+   "oversight": "Human in the loop",
+   "users": 5,
+   "audience": "Internal",
+   "sources": [
+    "DS-09"
+   ],
+   "models": [
+    "MD-02"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": false,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": true,
+    "disclosure": true,
+    "ir": true
+   },
+   "lastReview": "2026-09-03",
+   "nextReview": "2027-03-03",
+   "incidents": [],
+   "notes": "",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "K. Abara",
+    "date": "2026-09-05"
+   },
+   "evidence": {
+    "eval": {
+     "ref": "Eval/contract-review-v2",
+     "date": "2025-12-01",
+     "reviewer": "Legal ops"
+    }
+   }
+  },
+  {
+   "id": "DEP-013",
+   "name": "Copilot for productivity",
+   "bu": "Enterprise-wide",
+   "owner": "IT Service Owner",
+   "purpose": "General drafting, summarisation and search across Microsoft 365 for all staff.",
+   "status": "production",
+   "tier": "L",
+   "tierRationale": "General-purpose assistant; disclosure on externally sent content.",
+   "oversight": "Human in command",
+   "users": 420,
+   "audience": "Internal",
+   "sources": [
+    "DS-07",
+    "DS-01",
+    "DS-13"
+   ],
+   "models": [
+    "MD-03"
+   ],
+   "controls": {
+    "aia": true,
+    "dpia": true,
+    "vendor": true,
+    "card": true,
+    "logging": true,
+    "eval": false,
+    "disclosure": true,
+    "ir": true
+   },
+   "lastReview": "2026-05-28",
+   "nextReview": "2026-11-28",
+   "incidents": [],
+   "notes": "Oversharing review of SharePoint permissions completed before rollout.",
+   "role": "Deployer",
+   "gapSince": {},
+   "attestation": {
+    "by": "IT Service Owner",
+    "date": "2026-10-20"
+   },
+   "evidence": {}
+  }
+ ],
+ "history": [
+  {
+   "rev": 1,
+   "date": "2026-11-10",
+   "note": "Initial register",
+   "total": 0,
+   "changes": []
+  }
+ ]
+}
